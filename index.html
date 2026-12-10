@@ -24,6 +24,15 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:cen
 .us-avatar{background:linear-gradient(145deg,#315b85,#10213b);font-size:42px;font-weight:600}
 .profile-name{font-size:17px;color:#dce3f0;letter-spacing:.3px}
 .hint{position:absolute;bottom:25px;color:#7e8ba3;font-size:12px}
+#adminLogin{display:none;position:fixed;inset:0;z-index:20;align-items:center;justify-content:center;padding:22px;background:#020611eF;backdrop-filter:blur(12px)}
+.login-panel{width:min(420px,100%);padding:34px 28px;border:1px solid #ffffff20;border-radius:16px;background:linear-gradient(145deg,#122b4d,#071326 75%);box-shadow:0 24px 80px #000b;text-align:center}
+.login-mark{font-size:27px;font-weight:850;letter-spacing:-1px;margin-bottom:25px}.login-mark span{color:#20a9ff}
+.login-panel h2{font-size:25px;margin:0 0 9px}.login-panel p{color:#aebbd0;font-size:14px;line-height:1.5;margin:0 0 22px}
+.login-panel input{width:100%;padding:14px 15px;border:1px solid #ffffff30;border-radius:7px;background:#050d1c;color:white;font-size:16px;outline:none}
+.login-panel input:focus{border-color:#20a9ff;box-shadow:0 0 0 3px #20a9ff22}
+.login-actions{display:flex;gap:10px;margin-top:16px}.login-actions button{flex:1;padding:13px;border:0;border-radius:7px;font-size:14px;font-weight:bold;cursor:pointer}
+.login-submit{background:#fff;color:#07101d}.login-cancel{background:#ffffff1c;color:#fff}
+.login-status{min-height:18px;margin-top:15px!important;color:#ffd18a!important;font-size:12px!important}
 #home{display:none;min-height:100vh;background:#040714;padding-bottom:60px}
 .topbar{height:74px;display:flex;align-items:center;gap:30px;padding:0 4.5%;position:absolute;top:0;left:0;right:0;z-index:3;background:linear-gradient(#040714dd,transparent)}
 .wordmark{font-size:25px;font-weight:850;letter-spacing:-1.3px;white-space:nowrap}.wordmark span{color:#20a9ff}
@@ -48,10 +57,22 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:cen
 <section id="profiles">
  <div class="brand">WePlay <span>PLUS</span></div><h1>¿Quién está viendo?</h1>
  <div class="profiles">
-  <button class="profile" type="button"><span class="avatar admin-avatar">AD</span><span class="profile-name">ADMIN</span></button>
+  <button class="profile" type="button" id="adminProfile"><span class="avatar admin-avatar">AD</span><span class="profile-name">ADMIN</span></button>
   <button class="profile" type="button" id="enterUs"><span class="avatar us-avatar">N</span><span class="profile-name">NOSOTROS</span></button>
  </div><div class="hint">WEPLAY PLUS</div>
 </section>
+<div id="adminLogin" role="dialog" aria-modal="true" aria-labelledby="adminTitle">
+ <div class="login-panel">
+  <div class="login-mark">WePlay <span>PLUS</span></div>
+  <h2 id="adminTitle">Acceso de administrador</h2>
+  <p>Introduce tu contraseña para acceder al modo ADMIN.</p>
+  <form id="adminLoginForm">
+   <input id="adminPassword" type="password" placeholder="Contraseña" autocomplete="current-password" required>
+   <div class="login-actions"><button class="login-cancel" type="button" id="cancelAdmin">Volver</button><button class="login-submit" type="submit">Entrar</button></div>
+  </form>
+  <p class="login-status" id="loginStatus" aria-live="polite"></p>
+ </div>
+</div>
 <section id="home">
  <header class="topbar"><div class="wordmark">WePlay <span>PLUS</span></div><nav class="nav"><a>Inicio</a><a>Series</a><a>Películas</a><a>Mi lista</a></nav><div class="right-tools"><span class="search">⌕</span><div class="small-avatar">N</div></div></header>
  <section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="eyebrow">WEPLAY PLUS ORIGINAL</div><h2>Un mundo<br>para nosotros.</h2><p>Hay historias que merecen su propio espacio. Esta es solo nuestra primera pantalla. Muy pronto, aquí estarán todos nuestros momentos favoritos.</p><div class="actions"><button class="action play" type="button" id="featuredPlay">▶ &nbsp; Reproducir</button><button class="action more" type="button">ⓘ &nbsp; Más información</button></div></div></section>
@@ -63,6 +84,21 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:cen
 </section>
 <script>
 const profiles=document.getElementById('profiles'),home=document.getElementById('home');
+const adminLogin=document.getElementById('adminLogin');
+const adminPassword=document.getElementById('adminPassword');
+const loginStatus=document.getElementById('loginStatus');
+document.getElementById('adminProfile').addEventListener('click',()=>{
+ adminPassword.value='';
+ loginStatus.textContent='';
+ adminLogin.style.display='flex';
+ setTimeout(()=>adminPassword.focus(),50);
+});
+document.getElementById('cancelAdmin').addEventListener('click',()=>{adminLogin.style.display='none';});
+adminLogin.addEventListener('click',event=>{if(event.target===adminLogin)adminLogin.style.display='none';});
+document.getElementById('adminLoginForm').addEventListener('submit',event=>{
+ event.preventDefault();
+ loginStatus.textContent='El acceso seguro aún no está configurado. Conectaremos la autenticación antes de activar el modo ADMIN.';
+});
 document.getElementById('enterUs').addEventListener('click',()=>{profiles.style.display='none';home.style.display='block';window.scrollTo(0,0)});
 </script>
 </body></html>
