@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#040714">
+<title>WePlay Plus</title>
+<style>
+:root{color-scheme:dark;--bg:#040714;--blue:#00a8e8;--muted:#aeb6c5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#fff}body{overflow:hidden}
+.intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#102b58 0,#07152f 36%,#040714 72%);animation:introOut 1s ease 3.9s forwards}
+.intro:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 25%,#087bd322 30%,transparent 38% 60%,#087bd322 66%,transparent 73%);filter:blur(34px);animation:orbit 5s linear infinite}
+.intro-logo{position:relative;font-size:clamp(42px,10vw,90px);font-weight:800;letter-spacing:-4px;opacity:0;transform:scale(.72);text-shadow:0 0 35px #159fff88;animation:logoIn 1.4s cubic-bezier(.16,1,.3,1) .25s forwards}
+.intro-logo span{color:#20a9ff}.intro-line{position:absolute;width:min(420px,65vw);height:2px;top:calc(50% + 62px);background:linear-gradient(90deg,transparent,#28b8ff,transparent);transform:scaleX(0);animation:lineIn 1s ease 1.25s forwards}
+.intro-glow{position:absolute;width:18vw;height:18vw;min-width:150px;min-height:150px;border-radius:50%;background:#087dff22;filter:blur(55px);animation:pulse 2s ease-in-out infinite}
+@keyframes logoIn{to{opacity:1;transform:scale(1)}}@keyframes lineIn{to{transform:scaleX(1)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}@keyframes introOut{to{opacity:0;visibility:hidden}}
+main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px;opacity:0;animation:pageIn 1s ease 4.25s forwards;background:radial-gradient(ellipse at 50% 20%,#10244a 0,#080f22 42%,#040714 78%)}
+@keyframes pageIn{to{opacity:1}}
+.brand{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:clamp(25px,5vw,39px);font-weight:800;letter-spacing:-1.6px;white-space:nowrap}.brand span{color:#25aaff}
+h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:center;letter-spacing:.2px}
+.profiles{display:flex;gap:clamp(30px,8vw,90px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
+.profile{width:clamp(125px,22vw,190px);padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:center;font:inherit}
+.avatar{width:clamp(112px,19vw,166px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;border:3px solid transparent;box-shadow:0 9px 35px #0008;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
+.profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.07);border-color:#fff;box-shadow:0 0 25px #20a9ff55;outline:none}
+.admin-avatar{background:linear-gradient(145deg,#153f72,#07152d);font-size:43px;font-weight:700;letter-spacing:-2px}
+.us-avatar{background:linear-gradient(145deg,#315b85,#10213b);font-size:42px;font-weight:600}
+.profile-name{font-size:17px;color:#dce3f0;letter-spacing:.3px}
+.profile:focus-visible{outline:none}.hint{position:absolute;bottom:28px;color:#7e8ba3;font-size:12px;letter-spacing:.3px}
+@media(max-width:480px){.brand{top:26px}h1{margin-bottom:35px}.profiles{gap:26px}.profile{width:130px}.avatar{width:112px}.hint{bottom:18px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="intro" aria-label="Introducción de WePlay Plus"><div class="intro-glow"></div><div class="intro-logo">WePlay <span>PLUS</span></div><div class="intro-line"></div></div>
+<main>
+  <div class="brand">WePlay <span>PLUS</span></div>
+  <h1>¿Quién está viendo?</h1>
+  <section class="profiles" aria-label="Seleccionar perfil">
+    <button class="profile" type="button" aria-label="Perfil Admin">
+      <span class="avatar admin-avatar">AD</span><span class="profile-name">ADMIN</span>
+    </button>
+    <button class="profile" type="button" aria-label="Perfil Nosotros">
+      <span class="avatar us-avatar">N</span><span class="profile-name">NOSOTROS</span>
+    </button>
+  </section>
+  <div class="hint">WEPLAY PLUS</div>
+</main>
+</body>
+</html>
