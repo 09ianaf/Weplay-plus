@@ -6,44 +6,63 @@
 <meta name="theme-color" content="#040714">
 <title>WePlay Plus</title>
 <style>
-:root{color-scheme:dark;--bg:#040714;--blue:#00a8e8;--muted:#aeb6c5}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#fff}body{overflow:hidden}
-.intro{position:fixed;inset:0;z-index:5;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#102b58 0,#07152f 36%,#040714 72%);animation:introOut 1s ease 3.9s forwards}
+:root{color-scheme:dark;--bg:#040714;--blue:#08a9ee;--muted:#aeb6c5}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:#fff}body{overflow-x:hidden}
+.intro{position:fixed;inset:0;z-index:10;display:grid;place-items:center;background:radial-gradient(ellipse at 50% 48%,#102b58 0,#07152f 36%,#040714 72%);animation:introOut 1s ease 3.9s forwards;pointer-events:none}
 .intro:before{content:"";position:absolute;inset:-30%;background:conic-gradient(from 0deg,transparent 0 25%,#087bd322 30%,transparent 38% 60%,#087bd322 66%,transparent 73%);filter:blur(34px);animation:orbit 5s linear infinite}
 .intro-logo{position:relative;font-size:clamp(42px,10vw,90px);font-weight:800;letter-spacing:-4px;opacity:0;transform:scale(.72);text-shadow:0 0 35px #159fff88;animation:logoIn 1.4s cubic-bezier(.16,1,.3,1) .25s forwards}
-.intro-logo span{color:#20a9ff}.intro-line{position:absolute;width:min(420px,65vw);height:2px;top:calc(50% + 62px);background:linear-gradient(90deg,transparent,#28b8ff,transparent);transform:scaleX(0);animation:lineIn 1s ease 1.25s forwards}
-.intro-glow{position:absolute;width:18vw;height:18vw;min-width:150px;min-height:150px;border-radius:50%;background:#087dff22;filter:blur(55px);animation:pulse 2s ease-in-out infinite}
-@keyframes logoIn{to{opacity:1;transform:scale(1)}}@keyframes lineIn{to{transform:scaleX(1)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.4);opacity:.5}}@keyframes introOut{to{opacity:0;visibility:hidden}}
-main{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px;opacity:0;animation:pageIn 1s ease 4.25s forwards;background:radial-gradient(ellipse at 50% 20%,#10244a 0,#080f22 42%,#040714 78%)}
-@keyframes pageIn{to{opacity:1}}
-.brand{position:absolute;top:36px;left:50%;transform:translateX(-50%);font-size:clamp(25px,5vw,39px);font-weight:800;letter-spacing:-1.6px;white-space:nowrap}.brand span{color:#25aaff}
-h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:center;letter-spacing:.2px}
+.intro-logo span,.brand span{color:#20a9ff}.intro-line{position:absolute;width:min(420px,65vw);height:2px;top:calc(50% + 62px);background:linear-gradient(90deg,transparent,#28b8ff,transparent);transform:scaleX(0);animation:lineIn 1s ease 1.25s forwards}
+@keyframes logoIn{to{opacity:1;transform:scale(1)}}@keyframes lineIn{to{transform:scaleX(1)}}@keyframes orbit{to{transform:rotate(360deg)}}@keyframes introOut{to{opacity:0;visibility:hidden}}
+#profiles{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:35px 20px;position:relative;background:radial-gradient(ellipse at 50% 20%,#10244a 0,#080f22 42%,#040714 78%);transition:opacity .35s}
+.brand{position:absolute;top:34px;left:50%;transform:translateX(-50%);font-size:clamp(25px,5vw,39px);font-weight:800;letter-spacing:-1.6px;white-space:nowrap}
+h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:center}
 .profiles{display:flex;gap:clamp(30px,8vw,90px);justify-content:center;align-items:flex-start;flex-wrap:wrap}
 .profile{width:clamp(125px,22vw,190px);padding:0;border:0;background:none;color:#fff;cursor:pointer;text-align:center;font:inherit}
-.avatar{width:clamp(112px,19vw,166px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;border:3px solid transparent;box-shadow:0 9px 35px #0008;transition:transform .22s,border-color .22s,box-shadow .22s;overflow:hidden}
-.profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.07);border-color:#fff;box-shadow:0 0 25px #20a9ff55;outline:none}
-.admin-avatar{background:linear-gradient(145deg,#153f72,#07152d);font-size:43px;font-weight:700;letter-spacing:-2px}
+.avatar{width:clamp(112px,19vw,166px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;margin:0 auto 17px;border:3px solid transparent;box-shadow:0 9px 35px #0008;transition:transform .22s,border-color .22s;overflow:hidden}
+.profile:hover .avatar,.profile:focus-visible .avatar{transform:scale(1.07);border-color:#fff;outline:none}
+.admin-avatar{background:linear-gradient(145deg,#153f72,#07152d);font-size:43px;font-weight:700}
 .us-avatar{background:linear-gradient(145deg,#315b85,#10213b);font-size:42px;font-weight:600}
 .profile-name{font-size:17px;color:#dce3f0;letter-spacing:.3px}
-.profile:focus-visible{outline:none}.hint{position:absolute;bottom:28px;color:#7e8ba3;font-size:12px;letter-spacing:.3px}
-@media(max-width:480px){.brand{top:26px}h1{margin-bottom:35px}.profiles{gap:26px}.profile{width:130px}.avatar{width:112px}.hint{bottom:18px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0ms!important;transition:none!important}}
+.hint{position:absolute;bottom:25px;color:#7e8ba3;font-size:12px}
+#home{display:none;min-height:100vh;background:#040714;padding-bottom:60px}
+.topbar{height:74px;display:flex;align-items:center;gap:30px;padding:0 4.5%;position:absolute;top:0;left:0;right:0;z-index:3;background:linear-gradient(#040714dd,transparent)}
+.wordmark{font-size:25px;font-weight:850;letter-spacing:-1.3px;white-space:nowrap}.wordmark span{color:#20a9ff}
+.nav{display:flex;gap:23px;align-items:center;color:#e5e9f1;font-size:14px}.nav a{color:inherit;text-decoration:none;cursor:pointer}.nav a:first-child{font-weight:bold}
+.right-tools{margin-left:auto;display:flex;align-items:center;gap:18px}.search{font-size:21px}.small-avatar{width:36px;height:36px;border-radius:50%;background:linear-gradient(145deg,#315b85,#10213b);display:grid;place-items:center;font-size:13px;border:1px solid #ffffff66;overflow:hidden}
+.hero{min-height:590px;height:76vh;max-height:760px;position:relative;display:flex;align-items:flex-end;padding:0 6.5% 75px;background:radial-gradient(ellipse at 73% 35%,#23608b 0,#123458 25%,transparent 56%),linear-gradient(90deg,#06101f 0%,#07172c 43%,#0b2947 100%);overflow:hidden}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#040714 0%,#040714bb 12%,transparent 65%),linear-gradient(90deg,#040714 0%,#040714cc 32%,transparent 80%)}
+.hero-art{position:absolute;right:8%;top:16%;width:43%;height:68%;border-radius:48% 48% 12px 12px;background:radial-gradient(ellipse at 50% 20%,#d9efff55,transparent 30%),linear-gradient(145deg,#4288ad66,#0b1c36 65%);filter:drop-shadow(0 20px 60px #0008);opacity:.85}
+.hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#c9e8ff18;filter:blur(2px)}.hero-art:before{width:45%;height:58%;left:10%;top:10%}.hero-art:after{width:38%;height:48%;right:7%;top:22%}
+.hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:12px;letter-spacing:3px;color:#9bdcff;font-weight:bold;margin-bottom:15px}.hero h2{font-size:clamp(38px,6vw,68px);line-height:.98;margin:0 0 18px;letter-spacing:-2.5px}.hero p{font-size:16px;line-height:1.55;color:#d0d9e7;max-width:470px;margin:0 0 24px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}.action{border:0;border-radius:5px;padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer}.play{background:#fff;color:#07101d}.more{background:#ffffff25;color:#fff;backdrop-filter:blur(8px)}
+.content{position:relative;margin-top:-22px;z-index:2;padding:0 4.5%}.shelf{margin:0 0 35px}.shelf h3{font-size:20px;margin:0 0 15px;font-weight:650}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.tile{min-height:150px;aspect-ratio:16/9;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(135deg,#193c62,#07101f);box-shadow:0 5px 20px #0006;transition:transform .2s}.tile:hover{transform:scale(1.035)}.tile:nth-child(2){background:linear-gradient(135deg,#805a68,#241b36)}.tile:nth-child(3){background:linear-gradient(135deg,#315c63,#0a1d2d)}.tile:nth-child(4){background:linear-gradient(135deg,#665b8b,#17172f)}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,#ffffff30,transparent 32%),linear-gradient(0deg,#02050ddd,transparent 70%)}
+.tile span{position:absolute;left:16px;bottom:14px;font-size:clamp(14px,1.8vw,20px);font-weight:bold;text-shadow:0 2px 8px #000}
+.footer-note{text-align:center;color:#718096;font-size:12px;margin:45px 0 0}
+@media(max-width:700px){.topbar{height:65px;padding:0 18px;gap:17px}.wordmark{font-size:22px}.nav{gap:13px;font-size:12px}.nav a:nth-child(n+3){display:none}.right-tools{gap:10px}.hero{height:72vh;min-height:530px;padding:0 22px 65px}.hero-art{right:-15%;width:78%;opacity:.55}.hero-copy{max-width:95%}.hero p{font-size:14px}.content{padding:0 18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:115px}.shelf h3{font-size:18px}}
+@media(max-width:390px){.nav{gap:10px}.nav a{font-size:11px}.wordmark{font-size:19px}.search{display:none}.hero h2{font-size:42px}}
 </style>
 </head>
 <body>
-<div class="intro" aria-label="Introducción de WePlay Plus"><div class="intro-glow"></div><div class="intro-logo">WePlay <span>PLUS</span></div><div class="intro-line"></div></div>
-<main>
-  <div class="brand">WePlay <span>PLUS</span></div>
-  <h1>¿Quién está viendo?</h1>
-  <section class="profiles" aria-label="Seleccionar perfil">
-    <button class="profile" type="button" aria-label="Perfil Admin">
-      <span class="avatar admin-avatar">AD</span><span class="profile-name">ADMIN</span>
-    </button>
-    <button class="profile" type="button" aria-label="Perfil Nosotros">
-      <span class="avatar us-avatar">N</span><span class="profile-name">NOSOTROS</span>
-    </button>
-  </section>
-  <div class="hint">WEPLAY PLUS</div>
-</main>
-</body>
-</html>
+<div class="intro" aria-label="Introducción de WePlay Plus"><div class="intro-logo">WePlay <span>PLUS</span></div><div class="intro-line"></div></div>
+<section id="profiles">
+ <div class="brand">WePlay <span>PLUS</span></div><h1>¿Quién está viendo?</h1>
+ <div class="profiles">
+  <button class="profile" type="button"><span class="avatar admin-avatar">AD</span><span class="profile-name">ADMIN</span></button>
+  <button class="profile" type="button" id="enterUs"><span class="avatar us-avatar">N</span><span class="profile-name">NOSOTROS</span></button>
+ </div><div class="hint">WEPLAY PLUS</div>
+</section>
+<section id="home">
+ <header class="topbar"><div class="wordmark">WePlay <span>PLUS</span></div><nav class="nav"><a>Inicio</a><a>Series</a><a>Películas</a><a>Mi lista</a></nav><div class="right-tools"><span class="search">⌕</span><div class="small-avatar">N</div></div></header>
+ <section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="eyebrow">WEPLAY PLUS ORIGINAL</div><h2>Un mundo<br>para nosotros.</h2><p>Hay historias que merecen su propio espacio. Esta es solo nuestra primera pantalla. Muy pronto, aquí estarán todos nuestros momentos favoritos.</p><div class="actions"><button class="action play" type="button" id="featuredPlay">▶ &nbsp; Reproducir</button><button class="action more" type="button">ⓘ &nbsp; Más información</button></div></div></section>
+ <div class="content">
+  <section class="shelf"><h3>Porque cada historia cuenta</h3><div class="cards"><div class="tile"><span>Nuestra historia</span></div><div class="tile"><span>Momentos especiales</span></div><div class="tile"><span>Aventuras juntos</span></div><div class="tile"><span>Un recuerdo más</span></div></div></section>
+  <section class="shelf"><h3>Explora WePlay Plus</h3><div class="cards"><div class="tile"><span>Películas</span></div><div class="tile"><span>Series</span></div><div class="tile"><span>Favoritos</span></div><div class="tile"><span>Próximamente</span></div></div></section>
+  <p class="footer-note">WEPLAY PLUS · Un espacio hecho para compartir</p>
+ </div>
+</section>
+<script>
+const profiles=document.getElementById('profiles'),home=document.getElementById('home');
+document.getElementById('enterUs').addEventListener('click',()=>{profiles.style.display='none';home.style.display='block';window.scrollTo(0,0)});
+</script>
+</body></html>
