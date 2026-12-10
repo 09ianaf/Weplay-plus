@@ -44,11 +44,19 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:cen
 .hero-art:before,.hero-art:after{content:"";position:absolute;border-radius:50%;background:#c9e8ff18;filter:blur(2px)}.hero-art:before{width:45%;height:58%;left:10%;top:10%}.hero-art:after{width:38%;height:48%;right:7%;top:22%}
 .hero-copy{position:relative;z-index:1;max-width:560px}.eyebrow{font-size:12px;letter-spacing:3px;color:#9bdcff;font-weight:bold;margin-bottom:15px}.hero h2{font-size:clamp(38px,6vw,68px);line-height:.98;margin:0 0 18px;letter-spacing:-2.5px}.hero p{font-size:16px;line-height:1.55;color:#d0d9e7;max-width:470px;margin:0 0 24px}
 .actions{display:flex;gap:12px;flex-wrap:wrap}.action{border:0;border-radius:5px;padding:13px 22px;font-size:15px;font-weight:bold;cursor:pointer}.play{background:#fff;color:#07101d}.more{background:#ffffff25;color:#fff;backdrop-filter:blur(8px)}
-.content{position:relative;margin-top:-22px;z-index:2;padding:0 4.5%}.shelf{margin:0 0 35px}.shelf h3{font-size:20px;margin:0 0 15px;font-weight:650}.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.tile{min-height:150px;aspect-ratio:16/9;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(135deg,#193c62,#07101f);box-shadow:0 5px 20px #0006;transition:transform .2s}.tile:hover{transform:scale(1.035)}.tile:nth-child(2){background:linear-gradient(135deg,#805a68,#241b36)}.tile:nth-child(3){background:linear-gradient(135deg,#315c63,#0a1d2d)}.tile:nth-child(4){background:linear-gradient(135deg,#665b8b,#17172f)}
-.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 75% 25%,#ffffff30,transparent 32%),linear-gradient(0deg,#02050ddd,transparent 70%)}
-.tile span{position:absolute;left:16px;bottom:14px;font-size:clamp(14px,1.8vw,20px);font-weight:bold;text-shadow:0 2px 8px #000}
+.content{position:relative;margin-top:-34px;z-index:2;padding:0 4.5%}
+.shelf{margin:0 0 38px}.shelf h3{font-size:20px;margin:0 0 15px;font-weight:650;letter-spacing:.1px}
+.cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.tile{min-height:175px;aspect-ratio:16/9;border-radius:7px;position:relative;overflow:hidden;background:linear-gradient(145deg,#244f78,#09152a 75%);box-shadow:0 5px 20px #0008;transition:transform .22s,box-shadow .22s;cursor:pointer}
+.tile:hover{transform:scale(1.045);box-shadow:0 12px 30px #000b}
+.tile:nth-child(2){background:linear-gradient(145deg,#6b455f,#1d1935 75%)}
+.tile:nth-child(3){background:linear-gradient(145deg,#386d70,#0a1d2d 75%)}
+.tile:nth-child(4){background:linear-gradient(145deg,#665b8b,#17172f 75%)}
+.tile:nth-child(5){background:linear-gradient(145deg,#87623c,#251a19 75%)}
+.tile:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 70% 22%,#ffffff45,transparent 35%),linear-gradient(0deg,#02050ddd,transparent 75%)}
+.tile span{position:absolute;left:14px;bottom:12px;font-size:clamp(12px,1.4vw,16px);font-weight:bold;text-shadow:0 2px 8px #000}
 .footer-note{text-align:center;color:#718096;font-size:12px;margin:45px 0 0}
-@media(max-width:700px){.topbar{height:65px;padding:0 18px;gap:17px}.wordmark{font-size:22px}.nav{gap:13px;font-size:12px}.nav a:nth-child(n+3){display:none}.right-tools{gap:10px}.hero{height:72vh;min-height:530px;padding:0 22px 65px}.hero-art{right:-15%;width:78%;opacity:.55}.hero-copy{max-width:95%}.hero p{font-size:14px}.content{padding:0 18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:115px}.shelf h3{font-size:18px}}
+@media(max-width:700px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.topbar{height:65px;padding:0 18px;gap:17px}.wordmark{font-size:22px}.nav{gap:13px;font-size:12px}.nav a:nth-child(n+3){display:none}.right-tools{gap:10px}.hero{height:72vh;min-height:530px;padding:0 22px 65px}.hero-art{right:-15%;width:78%;opacity:.55}.hero-copy{max-width:95%}.hero p{font-size:14px}.content{padding:0 18px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{min-height:115px}.shelf h3{font-size:18px}}
 @media(max-width:390px){.nav{gap:10px}.nav a{font-size:11px}.wordmark{font-size:19px}.search{display:none}.hero h2{font-size:42px}}
 </style>
 </head>
@@ -75,11 +83,12 @@ h1{font-size:clamp(22px,4vw,30px);font-weight:400;margin:0 0 44px;text-align:cen
 </div>
 <section id="home">
  <header class="topbar"><div class="wordmark">WePlay <span>PLUS</span></div><nav class="nav"><a>Inicio</a><a>Series</a><a>Películas</a><a>Mi lista</a></nav><div class="right-tools"><span class="search">⌕</span><div class="small-avatar">N</div></div></header>
- <section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="eyebrow">WEPLAY PLUS ORIGINAL</div><h2>Un mundo<br>para nosotros.</h2><p>Hay historias que merecen su propio espacio. Esta es solo nuestra primera pantalla. Muy pronto, aquí estarán todos nuestros momentos favoritos.</p><div class="actions"><button class="action play" type="button" id="featuredPlay">▶ &nbsp; Reproducir</button><button class="action more" type="button">ⓘ &nbsp; Más información</button></div></div></section>
+ <section class="hero"><div class="hero-art"></div><div class="hero-copy"><div class="eyebrow">WEPLAY PLUS · DESTACADO</div><h2>Elige tu<br>próxima historia.</h2><p>Descubre películas y series en un solo lugar. Explora el catálogo y encuentra qué ver hoy.</p><div class="actions"><button class="action play" type="button" id="featuredPlay">▶ &nbsp; Reproducir</button><button class="action more" type="button">ⓘ &nbsp; Más información</button></div></div></section>
  <div class="content">
-  <section class="shelf"><h3>Porque cada historia cuenta</h3><div class="cards"><div class="tile"><span>Nuestra historia</span></div><div class="tile"><span>Momentos especiales</span></div><div class="tile"><span>Aventuras juntos</span></div><div class="tile"><span>Un recuerdo más</span></div></div></section>
-  <section class="shelf"><h3>Explora WePlay Plus</h3><div class="cards"><div class="tile"><span>Películas</span></div><div class="tile"><span>Series</span></div><div class="tile"><span>Favoritos</span></div><div class="tile"><span>Próximamente</span></div></div></section>
-  <p class="footer-note">WEPLAY PLUS · Un espacio hecho para compartir</p>
+  <section class="shelf"><h3>Recomendados para ti</h3><div class="cards"><div class="tile"><span>Destacado 01</span></div><div class="tile"><span>Destacado 02</span></div><div class="tile"><span>Destacado 03</span></div><div class="tile"><span>Destacado 04</span></div><div class="tile"><span>Destacado 05</span></div></div></section>
+  <section class="shelf"><h3>Películas</h3><div class="cards"><div class="tile"><span>Película 01</span></div><div class="tile"><span>Película 02</span></div><div class="tile"><span>Película 03</span></div><div class="tile"><span>Película 04</span></div><div class="tile"><span>Película 05</span></div></div></section>
+  <section class="shelf"><h3>Series</h3><div class="cards"><div class="tile"><span>Serie 01</span></div><div class="tile"><span>Serie 02</span></div><div class="tile"><span>Serie 03</span></div><div class="tile"><span>Serie 04</span></div><div class="tile"><span>Serie 05</span></div></div></section>
+  <p class="footer-note">WEPLAY PLUS</p>
  </div>
 </section>
 <script>
